@@ -1,0 +1,297 @@
+\section{\uppercase{Materials and Methods}}
+\label{sec:materials-methods}
+
+Figure \ref{fig:pipeline} contains the entire \textit{pipeline} used in this work, showing all process developed, from data augmentation to multiple cross validation of all classification models. The following subsections detail each step realized in the work.
+
+\input{pipeline}
+% \begin{figure}[htbp]
+%     \includegraphics[width=\columnwidth]{images/pipeline.png}
+%     \caption{Scheme of the general \textit{pipeline} used for each dataset studied.}
+%     \label{fig:pipeline}
+% \end{figure}
+
+\subsection{Datasets}
+\label{subsec:datasets}
+
+All the sets used are composed of histopathological images, ranging from 58 to 528 images per dataset. These samples allowed the data augmentation techniques to be tested under conditions of class imbalance, image scarcity, and binary/multiclass classification. Prior to augmentation, all images went through a preprocessing stage, where all samples were resized to $224 \times 224$ pixels and normalized with standard ImageNet normalization \cite{imagenet}.
+
+The UCSB dataset \cite{UCSB} is the set with the greatest image scarcity, containing only 58 RGB images of breast cancer (Figure \ref{fig:dataset-ucsb}), divided into two groups, 32 images of benign nodules and 26 images of malignant nodules.
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/UCSBB (1).png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/UCSBM (1).png}
+        \caption{}
+    \end{subfigure}
+
+    \caption{Samples from the UCSB: (a) benign tumor and (b) malignant tumor.}
+    \label{fig:dataset-ucsb}
+
+\end{figure}
+
+The CR dataset \cite{CR} is formed by 165 RGB images of colorectal tissue obtained from histopathological photographs of 16 representative sections of colorectal cancer at stages T3 and T4. The images are slightly imbalanced, with 74 images of benign tumors and 91 images of malignant tumors, with resolutions ranging from 567 x 430 to 775 x 522 pixels (Figure \ref{fig:dataset-cr}).
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CRBenign (1).png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CRMalignant (1).png}
+        \caption{}
+    \end{subfigure}
+
+    \caption{Samples from the CR: (a) benign tissue and (b) malignant tissue.}
+    \label{fig:dataset-cr}
+
+\end{figure}
+
+The LA and LG datasets \cite{LAeLGeNHL} contain RGB images of mouse liver tissue. The LA set aims to classify the age of female animals and the LG set aims to classify their gender. LA is composed of 528 images divided into four age groups, one month (100), six months (115), 16 months (162) and 24 months (151). LG is composed of 265 images, divided into 150 males and 115 females. Figures \ref{fig:dataset-la} and \ref{fig:dataset-lg} show samples from these sets.
+
+The NHL dataset \cite{LAeLGeNHL} is composed by 374 RGB images of lymphoma cancer, divided into three classes of malignant nodules, 113 images of the Chronic Lymphocytic Leukemia (CLL) class, 139 samples of Follicular Lymphoma (FL) and 122 images of Mantle Cell Lymphoma (MCL). The samples in this set combine images prepared by different histologists and hospitals, thus presenting a large degree of staining variation, like real-life environments, what turn this set more challenging than the others (Figure \ref{fig:dataset-nhl}).
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/la 1.png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/la 2.png}
+        \caption{}
+    \end{subfigure}
+
+    \vspace{0.3em}
+
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/la 3.png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/la 4.png}
+        \caption{}
+    \end{subfigure}
+
+    \caption{Samples from the LA: one month (a), six months (b), 16 months (c) and 24 months (d).}
+    \label{fig:dataset-la}
+
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/lg male 1.png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/lg female 1.png}
+        \caption{}
+    \end{subfigure}
+
+    \caption{Samples from the LG: (a) male and (b) female.}
+    \label{fig:dataset-lg}
+
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[b]{0.32\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/CLL (1).png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/FL (1).png}
+        \caption{}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\columnwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/MCL (1).png}
+        \caption{}
+    \end{subfigure}
+
+    \caption{Samples from the NHL: (a) CLL, (b) FL and (c) MCL.}
+    \label{fig:dataset-nhl}
+\end{figure}
+
+\subsection{Training Protocol}
+\label{subsec:protocolo-treinamento}
+
+% talk about pft performed
+
+The training of the nine models on the five datasets was carried out under a repeated stratified k-fold cross validation regime \cite{kfold}, with $K=3$, ensuring that the class proportion was maintained in each partition and allowing the analysis of the generalization ability of the models for each data augmentation technique used. Initially, each set was divided into three \textit{folds}, which, over three rounds, alternated between the roles of training, validation and testing. 
+
+For each fold, synthetic images were generated exclusively from that fold's training partition, with the validation and test partitions never used during the generation process. In each round, the training set was augmented at a proportion limited to 100\%. This entire process was repeated three times, with different random seeds, so the final metrics were obtained by the average of all results and the standard deviation was calculated to understand the variation of the metrics across all experiments.
+
+The hyperparameters used for each architecture group are shown in Table \ref{tab:hiperparametros}, having been selected through a grid search on the LG dataset, exploring the learning rate and weight decay showed in Table\ref{tab:grid_hiperparametros} by a stratified k-fold cross validation (k = 3). The loss function used was cross entropy \cite{goodfellow2016deep}, and AdamW \cite{loshchilov2019decoupled} as the optimizer. The learning rate was adjusted throughout training using a \textit{Cosine Annealing} scheduler \cite{loshchilov2017sgdr}, which reduced it following a decreasing cosine curve over the epochs, starting from the initial value defined for each architectural family and approaching zero at the final epoch. 
+
+This strategy aimed to smooth the convergence of the models, promoting larger update steps in the initial stages of training and progressively smaller refinements as training advanced. All models were trained for up to 30 epochs, with \textit{early stopping} based on the validation loss and a \textit{patience} of 5 epochs and a \textit{batch size} of 8.
+
+\begin{table}[htb]
+\caption{Training hyperparameters by architecture group.}\label{tab:hiperparametros}
+\centering
+\begin{tabular}{|l|l|c|c|}
+  \hline
+  \textbf{Family} & \textbf{Opt.} & \textbf{LR} & \textbf{WD} \\
+  \hline
+  CNN    & AdamW & $5 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+  \hline
+  ViT    & AdamW & $3 \times 10^{-4}$ & $1 \times 10^{-4}$ \\
+  \hline
+  Hybrid & AdamW & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+  \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Hyperparameters investigated at grid search on LG.}\label{tab:grid_hiperparametros}
+\centering
+\begin{tabular}{|l|c|c|}
+  \hline
+  \textbf{Family} & \textbf{LR} & \textbf{WD} \\
+  \hline
+  \multirow{3}{*}{CNN} 
+    & $1 \times 10^{-4}$ & $1 \times 10^{-5}$ \\
+  \cline{2-3}
+    & $5 \times 10^{-4}$ & $1 \times 10^{-4}$ \\
+  \cline{2-3}
+    & $1 \times 10^{-3}$ & $1 \times 10^{-3}$ \\
+  \hline
+  \multirow{3}{*}{ViT} 
+    & $5 \times 10^{-5}$ & $1 \times 10^{-4}$ \\
+  \cline{2-3}
+    & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+  \cline{2-3}
+    & $3 \times 10^{-4}$ & $1 \times 10^{-2}$ \\
+  \hline
+  \multirow{3}{*}{Hybrid} 
+    & $5 \times 10^{-5}$ & $1 \times 10^{-5}$ \\
+  \cline{2-3}
+    & $1 \times 10^{-4}$ & $1 \times 10^{-4}$ \\
+  \cline{2-3}
+    & $5 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+  \hline
+\end{tabular}
+\end{table}
+
+All experiments were executed in a computational environment equipped with a \textit{13th Gen Intel Core i5-13400F} processor and 64~GB of RAM. GPU acceleration was provided by an \textit{NVIDIA GeForce RTX 4060 Ti} graphics card (16~GB VRAM). Full model training and image generation via WGAN-GP were orchestrated using PyTorch \cite{paszke2019pytorch} with CUDA support. For the complex transformations, the OpenMP \cite{OPENMP} parallelization library was used, thus accelerating the computation of the topological measures processed in C++, which are subsequently used to generate the images via Python.
+
+\subsection{Data Augmentation}
+\label{subsec:data-aug}
+
+All datasets went through the data augmentation process using two distinct techniques, CNIT \cite{Scabini_2020} and WGAN-GP \cite{wgangp}, which the processing is described in the next subsections.
+
+\subsubsection{CNIT}
+
+% add about local + global features
+
+Complex transformations are based on modeling an image as a complex network, where each pixel turns into a vertex and edges are established based on a radial neighborhood criterion. Given a pixel \( i = (x_i, y_i) \) in a color channel \( c \) of an image \( I \), it is mapped as a vertex \( v_i^{(c)} \in V \). Two vertices \( v_i^{(c)} \) and \( v_j^{(cw)} \) are connected by a directed edge if the squared Euclidean distance between their positions is within a maximum radius \( r_{max} \), as:
+\begin{equation}\label{eq1}
+d_{ij}^2 = (x_i - x_j)^2 + (y_i - y_j)^2, \qquad 0 < d_{ij}^2 \leq r_{max}^2.
+\end{equation}
+
+Each edge is then associated with a discrete radius \( r \in \{1, 2, \ldots, r_{max}\} \), defined as the smallest integer such that \( (r-1)^2 < d_{ij}^2 \leq r^2 \), allowing the incremental accumulation of measures according to the neighborhood radius considered.
+
+The weight of each edge is given by the absolute intensity difference between the connected vertices.
+\begin{equation}
+	w_{ij} = \left| I(x_i, y_i, c) - I(x_j, y_j, cw) \right|.
+	\label{eq2}
+\end{equation}
+
+The direction of the edge is defined as if \( I(x_i, y_i, c) \geq I(x_j, y_j, cw) \) the edge is counted as an output (\emph{out}) from the \(v_i = (x_i, y_i)\), otherwise it is counted as an input (\emph{in}), and edges with equal intensity are counted in both directions.
+
+From this modeling, two complementary families of topological measures are computed for each vertex by accumulating values from radius 1 up to a given radius $r$: degree and force.
+
+The first measure, \emph{degree}, quantifies the number of outgoing \(d_out\) and incoming \(d_out\) edges within the neighborhood. This indicates how many pixels, inside $r$, have an intensity higher or lower than the central vertex. The equation of this metrics is:
+\begin{equation}
+    d_{out}(v_i, r) = \sum_{k=1}^{r} n_{out}(v_i, k),
+    \label{eq3}
+\end{equation}
+
+and \(d_in\) is calculated by the same formula only changing $n_{out}$ for $n_{in}$. The second measure, \emph{force}, incorporates both the magnitude of the intensity differences and their spatial proximity, making it sensitive to subtle texture variations. The accumulated outgoing force is defined as:
+
+\begin{equation}
+\begin{aligned}
+    \text{force}_{out}(v_i, r) = \frac{1}{2} \Bigg( 
+        &\frac{1}{L} \sum_{k=1}^{r} w_{out}(v_i, k) \\
+        &+ \frac{1}{r^2 - 1} \sum_{k=1}^{r} d_{out}(v_i, k) 
+    \Bigg),
+\end{aligned}
+\label{eq4}
+\end{equation}
+
+with an analogous formulation for $\text{force}_{in}$, swapping $w_{out}$ by $w_{in}$ and $d_{out}$ for $d_{in}$. Here, $L = 255$ denotes the maximum intensity level, and $d(v_i, k) = d_{ij}^2 - 1$ represents the shifted squared spatial distance of each edge.
+
+Each of these four measures is computed for each color channel and can be modeled by three types of networks, with the two simplest ones being the \textit{withing} and the \textit{between}, which respectively considers only connections within the same color channel (\( c = cw \)) and only connections between distinct channels (\( c \neq cw \)). In this work, it was used the third one, that uses simultaneously both types of connections, called \textit{full}. This network allows a single measure to capture both the intrinsic texture of each channel and the spatial dependency relations between distinct color channels. After obtaining all metrics for all original pixels of the image, each metric is used to build a RGB representation, with the same dimension of the original image, by normalizing the values to a 8 bit range to respect the RGB intensity values.
+
+% Each of these four measures is computed independently for each color chanel and then normalized to the 8 bit range, generating new images that reflect the topological structure of the original image at different neighborhood radius. Smaller radius highlight local structures while larger radius reveal more global patterns.
+%
+% There are three types of network to model the images, the two simplest ones are the \textit{withing} and the \textit{between}, which respectively considers only connections within the same color channel (\( c = cw \)) and only connections between distinct channels (\( c \neq cw \)). In this work, it was used a third one, wich considers simultaneously both types of connections, called \textit{full}. In this case, for each central vertex, the edges formed with neighbors from the same channel and the edges formed with neighbors from the other color channels within the same spatial radius are summed. This combination allows a single measure to capture both the intrinsic texture of each channel and the spatial dependency relations between distinct color channels.
+
+\subsubsection{WGAN-GP}
+
+The WGAN-GP \cite{wgangp} has an architecture that extends the original Wasserstein GAN formulation \cite{arjovsky2017wasserstein} by replacing weight clipping with a gradient penalty, improving training stability and sample quality in low data scenarios such as the present work. The critic estimates the Wasserstein distance between the real distribution \( P_r \) and the generated distribution \( P_g \).
+\begin{equation}
+W(P_r, P_g) = \operatorname*{sup}_{\Vert f \Vert_L \leq 1} \mathbb{E}_{x \sim P_r}[f(x)] - \mathbb{E}_{\tilde{x} \sim P_g}[f(\tilde{x})].
+\label{eq5}
+\end{equation}
+
+To enforce the Lipschitz constraint required by this formulation, a gradient penalty term is added to the critic loss, computed on interpolated samples \( \hat{x} = \epsilon\, x_{real} + (1-\epsilon)\, x_{fake} \), with \( \epsilon \sim U(0,1) \). The total loss functions of the critic and generator are given by
+\begin{equation}
+\begin{aligned}
+L_D = &-\left(\mathbb{E}_{x \sim P_r}[D(x)] - \mathbb{E}_{\tilde{x} \sim P_g}[D(\tilde{x})]\right) \\
+      &+ \lambda \, \mathbb{E}_{\hat{x} \sim P_{\hat{x}}}\left[\left(\Vert \nabla_{\hat{x}} D(\hat{x}) \Vert_2 - 1\right)^2\right],
+\end{aligned}
+\label{eq6}
+\end{equation}
+\begin{equation}
+L_G = -\mathbb{E}_{\tilde{x} \sim P_g}[D(\tilde{x})],
+\label{eq7}
+\end{equation}
+where \( \lambda \) is the gradient penalty coefficient.
+
+Since the complex transformations were computed on images already resized and normalized to $224 \times 224$ pixels for the classification pipeline, an equivalent resolution was targeted for the WGAN-GP generator. However, the progressive upsampling structure of the generator only supports power-of-two output sizes, so $256 \times 256$ pixels was adopted as the closest feasible resolution, keeping the comparison between both augmentation strategies as fair as possible.
+
+The hyperparameters were defined and tested based on prior works that generated images at this same $256 \times 256$ resolution using WGAN-GP and progressive GAN variants \cite{karras2018progressive,wu2020synthesizing}. The critic employed \textit{InstanceNorm} \cite{ulyanov2016instance} combined with spectral normalization \cite{miyato2018spectral} in place of \textit{BatchNorm}, since batch normalization would invalidate the per sample gradient penalty computation.
+
+Training followed the standard WGAN-GP dynamics, with the critic updated multiple times per generator update to keep the Wasserstein distance estimate close to optimal before each generator step. The main hyperparameters used were the Adam optimizer with \( \beta_1 = 0.0 \) and \( \beta_2 = 0.9 \), a learning rate of \( 1 \times 10^{-4} \) for both generator and critic, gradient penalty \( \lambda = 10 \), a latent vector dimension of 256, a critic-to-generator update ratio of 3:1, a batch size of 16, and training for 300 epochs.
+
+\subsubsection{Quality Assessment of Synthetic Images}
+\label{subsubsec:qual-assessment}
+
+To evaluate the statistical properties and visual realism of the generated samples, Shannon entropy \cite{shannon}, sample entropy \cite{sampen} and \textit{Fréchet Inception Distance} (FID) \cite{fid} were computed individually for each class across all datasets, enabling a direct comparison between the distribution of real images and the corresponding synthetic samples. Shannon entropy measures the overall information content and grayscale distribution across the entire image, and was computed using the \textit{scikit-image} library \cite{vanderwalt2014scikit}. Sample entropy evaluates structural regularity and self similarity within the pixel patterns, computed with the \textit{sampen} Python package \cite{goldberger2000physionet}. FID was computed using the \textit{CleanFID} library \cite{parmar2022cleanfid}, with feature representations extracted from an InceptionV3 network pre trained on ImageNet.
+
+\subsection{Classification Models}
+\label{subsec:modelos-classificacao}
+
+To evaluate the impact of the synthetic samples, nine classification models of three architectural families (convolutional, attention and hybrid) were selected. The convolutional models relies on local hierarchical filtering, represented by ResNet \cite{he2016resnet} through residual skip connections, EfficientNet \cite{tan2019efficientnet} through compound scaling of resolution and network dimensions, and ConvNeXt \cite{liu2022convnext} by integrating modern transformer design choices such as larger kernels and revised normalization layers into standard convolutions.
+
+Furthermore, the attention based family processes images as sequences of linearly projected patches without relying on traditional convolution operations. This paradigm is assessed via the original patch tokenization of ViT \cite{dosovitskiy2021vit}, the hierarchical shifted window attention of Swin Transformer \cite{liu2021swin} that reduces computational complexity across multiple scales, and DeiT \cite{touvron2021deit}, which enhances data efficiency on constrained datasets through knowledge distillation tokens.
+
+The hybrid category combines the spatial inductive biases of convolutions with the long range contextual modeling of multihead self attention. CoAtNet \cite{dai2021coatnet} couples early convolutional blocks for local pattern extraction with deep transformer layers for global dependency reasoning. ConViT \cite{dascoli2021convit} introduces gated positional self attention to regulate the balance between soft convolutional priors and global attention mechanisms across layers. Finally, MaxViT \cite{tu2022maxvit} combines local window attention with sparse multiaxis grid attention interleaved with convolutional blocks, ensuring dense receptive field coverage throughout the entire feature hierarchy.
+
+\subsection{Metrics}
+\label{subsec:metricas}
+
+The performance of each model was evaluated using four metrics, accuracy, \textit{F1 score}, \textit{AUC} (\textit{Area Under the ROC Curve}) and the validation loss itself, used as the criterion for \textit{early stopping}. For each combination of dataset, \textit{split} and model, these metrics were computed individually in each of the repeated k-fold cross validation steps, and are reported, at the end, as the mean and standard deviation obtained across the \textit{folds}. This approach allowed not only comparing the average performance of the models but also assessing the stability of each architecture across all experiments.

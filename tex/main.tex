@@ -1,0 +1,81 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+\usepackage{algorithm2e}
+\usepackage[bottom]{footmisc}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+
+\begin{document}
+
+\title{Complex Network-Based Data Augmentation for Histopathology Image Classification: A Comparative Study Across CNN, ViT and Hybrid Architectures}
+
+% \author{
+%   \authorname{Gabriel M. Brum\sup{1}\orcidAuthor{0009-0003-1515-3368}, Leandro A. Neves\sup{1}\orcidAuthor{0000-0001-8580-7054}, 
+%   Guilherme F. Roberto\sup{1},
+%   Thiago Pozati\sup{1},
+%   Domingos Oliveira\sup{2}\textsuperscript{,}\sup{3},
+%   Adriano B. Silva\sup{3},
+%   Tha\'ina A. A. Tosta\sup{4} and
+%   Marcelo Z. do Nascimento\sup{3}
+%   }
+%   \affiliation{\sup{1}Department of Computer Science and Statistics, São Paulo State University (UNESP), R. Cristóvão Colombo, 2265, Jardim Nazareth, São José do Rio Preto, SP, 15054-000, Brazil, \\
+%   \sup{2} Federal Institute of Education, Science and Technology of São Paulo (IFSP), R. Pedro Vicente, 625, São Paulo, SP, 01109-010, Brazil. \\
+%   \sup{3} Faculty of Computer Science (FACOM), Uberlândia Federal University (UFU),  Av. João Naves de Ávila, 2121, Uberlândia, MG, 38400-902,  Brazil. \\
+%   \sup{4} Department of Computing and Mathematics, University of São Paulo (USP), Av. Bandeirantes, 3900, Ribeirão Preto, SP, 14040-901, Brazil 
+%   }
+%   \email{\{g.brum, neves.leandro\}@unesp.br}
+% }
+
+
+\input{keywords-and-abstract.tex}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+\input{introduction.tex}
+
+\input{material-and-methods.tex}
+
+% \input{theoretical-foundation.tex}
+
+% \input{methodology.tex}
+
+\input{results-and-discussion.tex}
+
+\input{conclusion.tex}
+
+\input{acknowledgements.tex}
+
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{references}}
+
+\end{document}
+

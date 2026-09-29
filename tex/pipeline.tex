@@ -1,0 +1,188 @@
+\begin{figure}[htbp]
+    \centering
+    % Reduz o diagrama inteiro proporcionalmente em 25%
+    \resizebox{0.75\columnwidth}{!}{%
+    \begin{tikzpicture}[
+        % Estilo padrão dos blocos principais (títulos 1 e 6) com cantos arredondados
+        recntagle/.style={
+            rectangle,
+            rounded corners=3pt,
+            inner sep=5pt,
+            text centered,
+            font=\small\bfseries,
+            draw=black!70,
+            fill=blue!10,
+            line width=0.8pt
+        },
+        % Estilo dos títulos de seções sobrepostos com cantos arredondados
+        title_block/.style={
+            rectangle,
+            rounded corners=3pt,
+            inner sep=4.5pt,
+            text centered,
+            font=\small\bfseries,
+            draw=black!70,
+            fill=blue!10,
+            line width=0.8pt
+        },
+        arrow/.style = {
+            thick, 
+            ->, 
+            >={Stealth[length=2.5mm]}
+        },
+        % Estilo da caixa delimitadora principal com cantos arredondados
+        box_delimitador/.style = {
+            rectangle,
+            rounded corners=8pt,
+            draw=black!70,
+            fill=black!2,
+            line width=0.8pt
+        },
+        % Estilo da área interna tracejada com cantos arredondados
+        dashed_box/.style = {
+            rectangle,
+            rounded corners=4pt,
+            draw=black!70,
+            dashed,
+            line width=0.8pt,
+            fill=white
+        },
+        % Estilo das sub-etapas internas com cantos arredondados
+        sub_block/.style = {
+            rectangle,
+            rounded corners=3pt,
+            inner sep=5pt,
+            text centered,
+            draw=black!70,
+            fill=blue!5,
+            line width=0.7pt,
+            font=\small
+        },
+        % Pilha de imagens MAIOR (sem cantos arredondados)
+        sheet_large/.style = {
+            rectangle,
+            minimum size=1.1cm,
+            draw=black!70,
+            line width=0.6pt,
+            inner sep=0pt
+        },
+        % Pilha de imagens MENOR (sem cantos arredondados)
+        sheet_small/.style = {
+            rectangle,
+            minimum size=0.8cm,
+            draw=black!70,
+            line width=0.5pt,
+            inner sep=0pt
+        }
+    ]
+
+        % 1. Preprocessing
+        \node (preproc) [recntagle, minimum width=3.5cm] {1. Preprocessing};
+
+        % 2. Caixa delimitadora do K-Fold
+        \node (kfold_box) [box_delimitador, minimum width=5.9cm, minimum height=2cm, below=0.8cm of preproc] {};
+        \node (kfold_title) [title_block] at (kfold_box.north) {2. K-Fold Split};
+
+        % Fold 1: UCSBB (1).png (3 camadas idênticas)
+        \coordinate (base1) at ([xshift=-2.1cm, yshift=-0.05cm]kfold_box.center);
+        \node [sheet_small] at ([shift={(3.5pt, 3.5pt)}]base1) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node [sheet_small] at ([shift={(1.8pt, 1.8pt)}]base1) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node [sheet_small] at (base1) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node at ([yshift=-0.7cm]base1) [font=\small] {Fold 1};
+
+        % Fold 2: UCSBB (10).png (3 camadas idênticas)
+        \coordinate (base2) at ([xshift=0cm, yshift=-0.05cm]kfold_box.center);
+        \node [sheet_small] at ([shift={(3.5pt, 3.5pt)}]base2) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (10).png}};
+        \node [sheet_small] at ([shift={(1.8pt, 1.8pt)}]base2) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (10).png}};
+        \node [sheet_small] at (base2) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (10).png}};
+        \node at ([yshift=-0.7cm]base2) [font=\small] {Fold 2};
+
+        % Fold 3: UCSBM (1).png (3 camadas idênticas)
+        \coordinate (base3) at ([xshift=2.1cm, yshift=-0.05cm]kfold_box.center);
+        \node [sheet_small] at ([shift={(3.5pt, 3.5pt)}]base3) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBM (1).png}};
+        \node [sheet_small] at ([shift={(1.8pt, 1.8pt)}]base3) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBM (1).png}};
+        \node [sheet_small] at (base3) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBM (1).png}};
+        \node at ([yshift=-0.7cm]base3) [font=\small] {Fold 3};
+
+        % 3. Caixa delimitadora do Data Augmentation
+        \node (aug_box) [box_delimitador, minimum width=5.9cm, minimum height=4.5cm, below=0.8cm of kfold_box] {};
+        \node (aug_title) [title_block] at (aug_box.north) {3. Data Augmentation};
+
+        % Imagens empilhadas no centro: Train Fold (UCSBB (1).png nas 3 camadas)
+        \coordinate (train_base) at ([yshift=1.25cm]aug_box.center);
+        \node [sheet_small] at ([shift={(3.5pt, 3.5pt)}]train_base) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node [sheet_small] at ([shift={(1.8pt, 1.8pt)}]train_base) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node (train_front) [sheet_small] at (train_base) {\includegraphics[width=0.8cm, height=0.8cm]{images/UCSBB (1).png}};
+        \node (train_lbl) at ([yshift=-0.7cm]train_base) [font=\small] {Train Fold};
+
+        % Ramos CNIT e WGAN-GP
+        \node (cnit) [font=\bfseries\small] at ([xshift=-1.8cm, yshift=0.25cm]aug_box.center) {CNIT};
+        \node (wgan) [font=\bfseries\small] at ([xshift=1.8cm, yshift=0.25cm]aug_box.center) {WGAN-GP};
+
+        \draw [arrow] ([xshift=-0.2cm]train_front.west) -| (cnit.north);
+        \draw [arrow] ([xshift=0.2cm]train_front.east)  -| (wgan.north);
+
+        % CNIT: 3 camadas com full_degree e full_force
+        \coordinate (cnit_base) at ([yshift=-0.85cm]cnit.center);
+        \node [sheet_large] at ([shift={(2.5pt, 2.5pt)}]cnit_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/UCSBB (1)_full_force_out_r10.png}};
+        \node [sheet_large] at ([shift={(1.2pt, 1.2pt)}]cnit_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/UCSBB (1)_full_degree_in_r10.png}};
+        \node (cnit_img) [sheet_large] at (cnit_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/UCSBB (1)_full_degree_out_r10.png}};
+
+        % WGAN-GP: 3 camadas com synthetic_Benign
+        \coordinate (wgan_base) at ([yshift=-0.85cm]wgan.center);
+        \node [sheet_large] at ([shift={(2.5pt, 2.5pt)}]wgan_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/synthetic_Benign_00041.png}};
+        \node [sheet_large] at ([shift={(1.2pt, 1.2pt)}]wgan_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/synthetic_Benign_00017.png}};
+        \node (wgan_img) [sheet_large] at (wgan_base) {\includegraphics[width=1.1cm, height=1.1cm]{images/synthetic_Benign_00005.png}};
+
+        % Novo bloco: Quality Evaluation
+        \node (qual_eval) [sub_block, minimum width=2.6cm] at ([yshift=-1.8cm]aug_box.center) {Quality Evaluation};
+
+        % Setas saindo das pilhas CNIT e WGAN-GP para o Quality Evaluation
+        \draw [arrow] (cnit_img.south) |- (qual_eval.west);
+        \draw [arrow] (wgan_img.south) |- (qual_eval.east);
+
+        % 4. Caixa delimitadora do Fine-Tuning
+        \node (ft_box) [box_delimitador, minimum width=7.4cm, minimum height=2.8cm, below=0.8cm of aug_box] {};
+        \node (ft_title) [title_block] at (ft_box.north) {4. Fine-Tuning};
+
+        \node (ft_synth) [sub_block, text width=1.5cm] at ([xshift=-2.6cm, yshift=0.35cm]ft_box.center) {Synthetic Images};
+
+        \node (dashed_area) [dashed_box, minimum width=4.8cm, minimum height=1.0cm] at ([xshift=1.2cm, yshift=0.35cm]ft_box.center) {};
+        \node (train_fold_sub) [sub_block] at ([xshift=-1.1cm]dashed_area.center) {Train Fold};
+        \node (val_fold_sub)   [sub_block] at ([xshift=1.1cm]dashed_area.center) {Validation Fold};
+
+        \draw [arrow] (ft_synth.east) -- (train_fold_sub.west);
+
+        \node (models) [sub_block, minimum width=4.8cm] at ([xshift=1.2cm, yshift=-0.9cm]ft_box.center) {Classification Models};
+
+        \draw [arrow] (dashed_area.south) -- (models.north);
+
+        % 5. Caixa delimitadora do Evaluation
+        \node (eval_box) [box_delimitador, minimum width=7.4cm, minimum height=1.6cm, below=0.8cm of ft_box] {};
+        \node (eval_title) [title_block] at (eval_box.north) {5. Evaluation};
+
+        \node (test_fold) [sub_block] at ([xshift=-2.7cm, yshift=-0.15cm]eval_box.center) {Test Fold};
+        \node (tuned_models) [sub_block, text width=2.2cm] at ([xshift=0.0cm, yshift=-0.15cm]eval_box.center) {Fine-Tuned Models};
+        \node (eval_metrics) [sub_block] at ([xshift=2.7cm, yshift=-0.15cm]eval_box.center) {Metrics};
+
+        \draw [arrow] (test_fold.east) -- (tuned_models.west);
+        \draw [arrow] (tuned_models.east) -- (eval_metrics.west);
+
+        % 6. Repeated K-Fold
+        \node (repeated) [recntagle, minimum width=3.5cm, below=0.6cm of eval_box] {6. Repeated K-Fold};
+
+        % Conexões verticais principais
+        \draw [arrow] (preproc.south) -- (kfold_title.north);
+        \draw [arrow] (kfold_box.south) -- (aug_title);
+        \draw [arrow] (aug_box.south) -- (ft_title);
+        \draw [arrow] (ft_box.south) -- (eval_title);
+        \draw [arrow] (eval_box.south) -- (repeated);
+
+        % Seta de retorno
+        \draw [arrow] (repeated.east) -- ++(2.2cm, 0) |- ([xshift=0.6cm, yshift=0.3cm]kfold_title.north) -- ([xshift=0.6cm]kfold_title.north);
+
+    \end{tikzpicture}%
+    }
+    \caption{Complete pipeline of this work.}
+    \label{fig:pipeline}
+\end{figure}
