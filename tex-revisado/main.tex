@@ -1,0 +1,83 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+\usepackage{algorithm2e}
+\usepackage[bottom]{footmisc}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+
+\begin{document}
+
+\title{Complex Network-Based Data Augmentation for Histopathology Image Classification: A Comparative Study Across CNN, ViT and Hybrid Architectures}
+
+\author{
+  \authorname{Gabriel M. Brum\sup{1}\orcidAuthor{0009-0003-1515-3368}, 
+      Guilherme F. Roberto\sup{1}\orcidAuthor{0000-0001-5883-2983},
+      Thiago Pozati\sup{1}\orcidAuthor{0000-0003-3694-0216},
+      Luis H. S. Lobato\sup{1}\orcidAuthor{0009-0008-8672-8006},
+      Wallace C. de O. Casaca\sup{1}\orcidAuthor{0000-0002-1073-9939},
+      Lucas C. Ribas\sup{1}\orcidAuthor{0000-0003-2490-180X},
+      Domingos Oliveira\sup{2}\textsuperscript{,}\sup{3}\orcidAuthor{0009-0002-0655-4947},
+      Adriano B. Silva\sup{3}\orcidAuthor{0000-0001-8999-1135},
+      Tha\'ina A. A. Tosta\sup{4}\orcidAuthor{0000-0002-9291-8892},
+      Marcelo Z. do Nascimento\sup{3}\orcidAuthor{0000-0003-3537-0178} and 
+      Leandro A. Neves\sup{1}\orcidAuthor{0000-0001-8580-7054}
+  }
+  \affiliation{\sup{1}Department of Computer Science and Statistics, São Paulo State University (UNESP), São José do Rio Preto, SP, Brazil \\
+  \sup{2}Federal Institute of Education, Science and Technology of São Paulo (IFSP), São Paulo, SP, Brazil \\
+  \sup{3}Faculty of Computer Science (FACOM), Federal University of Uberlândia (UFU), Uberlândia, MG, Brazil \\
+  \sup{4}Department of Computing and Mathematics, University of São Paulo (USP), Ribeirão Preto, SP, Brazil
+  }
+  \email{\{g.brum, neves.leandro, guilherme.freire, thiago.pozati, lhs.lobato, wallace.casaca, lucas.ribas\}@unesp.br}
+}
+
+\input{keywords-and-abstract.tex}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+\input{introduction.tex}
+
+\input{material-and-methods.tex}
+
+% \input{theoretical-foundation.tex}
+
+% \input{methodology.tex}
+
+\input{results-and-discussion.tex}
+
+\input{conclusion.tex}
+
+\input{acknowledgements.tex}
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{references}}
+
+\end{document}
+
